@@ -3,6 +3,7 @@ package cn.mits.loginhall.admintools;
 import cn.mits.loginhall.api.LobbyExtension;
 import net.kyori.adventure.text.Component;
 import net.minestom.server.MinecraftServer;
+import net.minestom.server.command.CommandSender;
 import net.minestom.server.command.builder.Command;
 import net.minestom.server.command.builder.arguments.ArgumentType;
 import net.minestom.server.command.builder.suggestion.SuggestionEntry;
@@ -91,13 +92,13 @@ public final class AdminToolsExtension implements LobbyExtension {
 
     private Command sayCommand() {
         Command command = new Command("psay");
-        var message = ArgumentType.GreedyString("message");
+        var message = ArgumentType.StringArray("message");
         command.setDefaultExecutor((sender, context) ->
                 sender.sendMessage(Component.text("用法：/psay <消息>")));
         command.addSyntax((sender, context) -> {
             Player actor = requireAuthorized(sender);
             if (actor == null) return;
-            String text = context.get(message).trim();
+            String text = String.join(" ", context.get(message)).trim();
             if (text.isEmpty()) {
                 actor.sendMessage(Component.text("消息不能为空。"));
                 return;
@@ -145,7 +146,7 @@ public final class AdminToolsExtension implements LobbyExtension {
         command.addSyntax((sender, context) -> kick(requireAuthorized(sender),
                 context.get(target), "被管理员踢出服务器。"), target);
         command.addSyntax((sender, context) -> kick(requireAuthorized(sender),
-                context.get(target), context.get(reason)), target, reason);
+                context.get(target), String.join(" ", context.get(reason))), target, reason);
         return command;
     }
 
@@ -190,7 +191,7 @@ public final class AdminToolsExtension implements LobbyExtension {
         return argument;
     }
 
-    private Player requirePlayer(net.minestom.server.command.builder.CommandSender sender) {
+    private Player requirePlayer(CommandSender sender) {
         if (sender instanceof Player player) return player;
         sender.sendMessage(Component.text("此命令只能由玩家执行。"));
         return null;
