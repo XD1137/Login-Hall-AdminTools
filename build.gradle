@@ -1,0 +1,26 @@
+plugins { id 'java' }
+
+group = 'cn.mits'
+version = '1.0.0'
+
+repositories { mavenCentral() }
+
+dependencies {
+    // Login-Hall provides these classes at runtime. Do not bundle a second Minestom server.
+    compileOnly('net.minestom:minestom:2026.05.17-1.21.11')
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+jar {
+    archiveFileName = 'Login-Hall-AdminTools.jar'
+    // Compile-time copy of the Login-Hall extension interface; parent classloader supplies the real one.
+    exclude 'cn/mits/loginhall/api/**'
+}
