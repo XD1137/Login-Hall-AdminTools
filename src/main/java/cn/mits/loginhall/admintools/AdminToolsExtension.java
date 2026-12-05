@@ -125,7 +125,7 @@ public final class AdminToolsExtension implements LobbyExtension {
                 actor.sendMessage(Component.text("玩家不在线。"));
                 return;
             }
-            String text = context.get(message).trim();
+            String text = String.join(" ", context.get(message)).trim();
             if (text.isEmpty()) {
                 actor.sendMessage(Component.text("消息不能为空。"));
                 return;
