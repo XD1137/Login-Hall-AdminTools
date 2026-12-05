@@ -114,7 +114,7 @@ public final class AdminToolsExtension implements LobbyExtension {
     private Command tellCommand() {
         Command command = new Command("ptell");
         var target = playerArgument("player");
-        var message = ArgumentType.GreedyString("message");
+        var message = ArgumentType.StringArray("message");
         command.setDefaultExecutor((sender, context) ->
                 sender.sendMessage(Component.text("用法：/ptell <玩家> <消息>")));
         command.addSyntax((sender, context) -> {
@@ -140,7 +140,7 @@ public final class AdminToolsExtension implements LobbyExtension {
     private Command kickCommand() {
         Command command = new Command("pkick");
         var target = playerArgument("player");
-        var reason = ArgumentType.GreedyString("reason");
+        var reason = ArgumentType.StringArray("reason");
         command.setDefaultExecutor((sender, context) ->
                 sender.sendMessage(Component.text("用法：/pkick <玩家> [原因]")));
         command.addSyntax((sender, context) -> kick(requireAuthorized(sender),
@@ -197,7 +197,7 @@ public final class AdminToolsExtension implements LobbyExtension {
         return null;
     }
 
-    private Player requireAuthorized(net.minestom.server.command.builder.CommandSender sender) {
+    private Player requireAuthorized(CommandSender sender) {
         Player player = requirePlayer(sender);
         if (player == null) return null;
         if (!this.bridge.isAuthorized(player.getUsername())) {
