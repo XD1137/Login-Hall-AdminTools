@@ -33,6 +33,6 @@ tasks.withType(JavaCompile).configureEach {
 
 jar {
     archiveFileName = 'Login-Hall-AdminTools.jar'
-    // Compile-time copy of the Login-Hall extension interface; parent classloader supplies the real one.
+    // The published SPI is compile-only; the parent classloader supplies the canonical API.
     exclude 'cn/mits/loginhall/api/**'
 }
