@@ -3,15 +3,27 @@ plugins { id 'java' }
 group = 'cn.mits'
 version = '1.0.0'
 
-repositories { mavenCentral() }
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
 
 dependencies {
+    // Published by Login-Hall; the embedded host supplies this SPI at runtime.
+    compileOnly('cn.mits:login-hall-api:1.1.0')
+    testRuntimeOnly('cn.mits:login-hall-api:1.1.0')
+    testImplementation('org.junit.jupiter:junit-jupiter:5.11.4')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher:1.11.4')
     // Login-Hall provides these classes at runtime. Do not bundle a second Minestom server.
     compileOnly('net.minestom:minestom:2026.05.17-1.21.11')
 }
 
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -21,6 +33,6 @@ tasks.withType(JavaCompile).configureEach {
 
 jar {
     archiveFileName = 'Login-Hall-AdminTools.jar'
-    // Compile-time copy of the Login-Hall extension interface; parent classloader supplies the real one.
+    // The published SPI is compile-only; the parent classloader supplies the canonical API.
     exclude 'cn/mits/loginhall/api/**'
 }

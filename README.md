@@ -9,6 +9,22 @@ Standalone command extension for Login-Hall's embedded Minestom server. It does 
 - The separate [NekoGate-LobbyBridge](https://github.com/XD1137/NekoGate-LobbyBridge) extension
 - Java 25 runtime (same as Login-Hall)
 
+## Build
+
+Publish the Login-Hall SPI API 1.1.0 artifact to Maven local from the current `Login-Hall` checkout:
+
+```sh
+gradle -p ../Login-Hall publishToMavenLocal
+```
+
+Then build this extension:
+
+```sh
+gradle clean build
+```
+
+The extension compiles against `cn.mits:login-hall-api:1.1.0`; the parent Login-Hall classloader supplies the API at runtime, and the API classes are not bundled in this JAR.
+
 ## Installation
 
 1. Build with `gradle clean build`.
