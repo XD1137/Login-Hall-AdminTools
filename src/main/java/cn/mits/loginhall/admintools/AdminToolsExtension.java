@@ -24,6 +24,7 @@ public final class AdminToolsExtension implements LobbyExtension {
 
     @Override
     public void onEnable() throws Exception {
+        LobbyApiCompatibility.verify();
         var manager = MinecraftServer.getCommandManager();
         manager.register(backCommand());
         manager.register(gameModeCommand());
